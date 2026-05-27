@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Housie Ultimate - The most thrilling multiplayer Tambola game. Real-time matchmaking, live leaderboards, and exciting virtual coin prizes. Play now!">
+    <title>Housie Ultimate | Multiplayer Tambola — Enter If You Dare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2.3">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Scrolling Live Casino Jackpot Ticker -->
+    <div class="casino-ticker">
+        <div class="ticker-content">
+            <span>🎰 [SYSTEM] USER_3829 DECRYPTED TICKET FOR +150 COINS! 🎰</span>
+            <span>🔥 [ARENA] MEGA LOBBY #07 HAS HIT 88 PLAYERS! PRIZE POOL INCREASING! 🔥</span>
+            <span>⚡ [JACKPOT] SLOT MACHINE HIT 3x [77] FOR 450 COINS! ⚡</span>
+            <span>🚨 [ALERT] REACTION TIME TO CLAIM FULL HOUSE IN ARENA IS NOW &lt; 0.8S! 🚨</span>
+            <span>💰 [SYSTEM] TOTAL WEEKLY WINS PAID OUT: 2,490,500 VIRTUAL COINS! 💰</span>
+        </div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Mobile Drawer Overlay -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="https://pub-5b93872f88044ba6ad1eb307f956b1b2.r2.dev/profiles/icon.png" alt="Housie Ultimate Logo" class="logo-img">
+                <span class="logo-text">HOUSIE <span class="accent-text">ULTIMATE</span></span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#features" class="nav-item">FEATURES</a>
+                <a href="#modes" class="nav-item">ARENA MODES</a>
+                <a href="#rules" class="nav-item">HOW TO PLAY</a>
+                <a href="#contact" class="nav-item">CONTACT</a>
+                <a href="privacy.html" target="_blank" class="nav-item">PRIVACY POLICY</a>
+                <a href="terms.html" target="_blank" class="nav-btn" id="openModalBtn">TERMS &amp; CONDITIONS</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-effect"></div>
+        <div class="hero-grid"></div>
+
+        <div class="hero-container">
+            <div class="hero-content" data-aos="fade-right">
+                <div class="hero-badge">ULTIMATE MULTIPLAYER TAMBOLA</div>
+                <h1 class="hero-title">
+                    <span class="glitch" data-text="DARE TO">DARE TO</span><br>
+                    <span class="gradient-text">PLAY HOUSIE?</span>
+                </h1>
+                <p class="hero-subtitle">
+                    The classic game of probability — but supercharged. Real-time matchmaking, instant server-verified claims, and a heart-pounding race to claim Full House before anyone else does.
+                </p>
+                <div class="hero-actions">
+                    <a href="https://play.google.com/store/apps/details?id=com.housie.game" target="_blank" rel="noopener noreferrer" class="download-badge" id="downloadBtn">
+                        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" class="playstore-badge-img">
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="1000">00</span>
+                        <span class="stat-label">MAX ARENA PLAYERS</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="90">00</span>
+                        <span class="stat-label">NUMBERS CALLED</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">LIVE MATCHMAKING</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper" data-aos="fade-left">
+                <div class="hero-mockup-glow"></div>
+                <img src="https://pub-5b93872f88044ba6ad1eb307f956b1b2.r2.dev/profiles/mockup.png" alt="Housie Ultimate Gameplay" class="hero-mockup">
+                <!-- Floating Numbers -->
+                <span class="float-num" style="top:10%;left:-8%;animation-delay:0s;">42</span>
+                <span class="float-num" style="top:25%;right:-10%;animation-delay:0.8s;">07</span>
+                <span class="float-num" style="bottom:30%;left:-12%;animation-delay:1.6s;">88</span>
+                <span class="float-num" style="bottom:10%;right:-5%;animation-delay:2.4s;">23</span>
+                <span class="float-num" style="top:55%;left:-15%;animation-delay:1.2s;font-size:0.9rem;opacity:0.3;">16</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CYBER SPIN (SLOT MACHINE) ===================== -->
+    <section class="lucky-spin-section" id="lucky-spin">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">// SYSTEM.LUCKY_SPIN_LOADED</span>
+                <h2 class="section-title">The Cyber <span class="gradient-text">Jackpot Spin</span></h2>
+                <p class="section-subtitle">Test your luck before entering the arena. Spin the cyber reels using virtual coins to win massive coin multipliers!</p>
+            </div>
+            
+            <div class="slot-machine-container" data-aos="zoom-in">
+                <!-- Chasing Marquee Lights -->
+                <div class="marquee-border top-marquee"></div>
+                <div class="marquee-border right-marquee"></div>
+                <div class="marquee-border bottom-marquee"></div>
+                <div class="marquee-border left-marquee"></div>
+
+                <div class="slot-machine-grid">
+                    <!-- Left: Control Displays & Stats -->
+                    <div class="slot-sidebar">
+                        <div class="slot-display-panel">
+                            <span class="panel-label">CREDITS BALANCE</span>
+                            <div class="panel-screen" id="slot-balance">00500</div>
+                        </div>
+                        <div class="slot-display-panel">
+                            <span class="panel-label">ACTIVE BET</span>
+                            <div class="panel-screen bet-screen" id="slot-bet">00010</div>
+                        </div>
+                        <div class="slot-bet-controls">
+                            <button class="bet-btn" id="bet-minus" aria-label="Decrease Bet">-</button>
+                            <button class="bet-btn" id="bet-plus" aria-label="Increase Bet">+</button>
+                            <button class="bet-btn bet-max" id="bet-max">MAX</button>
+                        </div>
+                    </div>
+
+                    <!-- Center: Reels Chassis -->
+                    <div class="slot-reels-chassis">
+                        <div class="jackpot-header">
+                            <div class="glitch" data-text="JACKPOT: 10,000 COINS">JACKPOT: 10,000 COINS</div>
+                        </div>
+                        
+                        <!-- Reels Frame -->
+                        <div class="reels-frame">
+                            <!-- Reel 1 -->
+                            <div class="reel-window">
+                                <div class="reel-strip" id="reel-1">
+                                    <div class="tambola-ball slot-ball-77">77</div>
+                                    <div class="tambola-ball slot-ball-07">07</div>
+                                    <div class="tambola-ball slot-ball-90">90</div>
+                                </div>
+                            </div>
+                            <!-- Reel 2 -->
+                            <div class="reel-window">
+                                <div class="reel-strip" id="reel-2">
+                                    <div class="tambola-ball slot-ball-07">07</div>
+                                    <div class="tambola-ball slot-ball-90">90</div>
+                                    <div class="tambola-ball slot-ball-77">77</div>
+                                </div>
+                            </div>
+                            <!-- Reel 3 -->
+                            <div class="reel-window">
+                                <div class="reel-strip" id="reel-3">
+                                    <div class="tambola-ball slot-ball-90">90</div>
+                                    <div class="tambola-ball slot-ball-77">77</div>
+                                    <div class="tambola-ball slot-ball-07">07</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LED Message Board -->
+                        <div class="led-message-board">
+                            <div class="led-text" id="led-message">PULL LEVER OR SPIN TO PLAY</div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Spin Trigger & Leverage -->
+                    <div class="slot-trigger-panel">
+                        <div class="slot-display-panel">
+                            <span class="panel-label">LAST WINNINGS</span>
+                            <div class="panel-screen win-screen" id="slot-winnings">00000</div>
+                        </div>
+                        
+                        <!-- Spin Button -->
+                        <button class="spin-btn" id="spin-button">
+                            <span class="spin-btn-glow"></span>
+                            <span class="spin-btn-text">SPIN</span>
+                        </button>
+                        
+                        <!-- Sound Toggle Icon -->
+                        <button class="sound-toggle-btn" id="sound-toggle" aria-label="Mute sound">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon-on"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon-off" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lever Mechanism on the right exterior -->
+                <div class="lever-mechanism">
+                    <div class="lever-base"></div>
+                    <div class="lever-rod" id="lever-rod">
+                        <div class="lever-knob"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">// SYSTEM.FEATURES_LOADED</span>
+                <h2 class="section-title">What Makes Us <span class="gradient-text">Dangerous</span></h2>
+                <p class="section-subtitle">We packed everything that makes Tambola legendary — and then went much further. The result? An experience that's impossible to put down.</p>
+            </div>
+            <div class="features-grid">
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="0" data-tilt>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h3>Massive Multiplayer</h3>
+                    <p>Support for up to 100 players in standard rooms, 500 in custom play, and a staggering 1000 in tournament arenas. Matchmaking in seconds.</p>
+                    <span class="card-num">01</span>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100" data-tilt>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+                    </div>
+                    <h3>Server-Verified Claims</h3>
+                    <p>All wins — Early Five, Corners, Rows, Full House — are instantly cross-checked by our cloud engine. Zero disputes. Zero escape.</p>
+                    <span class="card-num">02</span>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200" data-tilt>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    </div>
+                    <h3>Live Leaderboard</h3>
+                    <p>Compete globally and rise through the ranks. Every coin you earn pushes you closer to the top. Can you hold the #1 spot?</p>
+                    <span class="card-num">03</span>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="0" data-tilt>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h3>Text-to-Speech Caller</h3>
+                    <p>Numbers called aloud in real-time by our in-game AI host. Hands free, ears open — you'll never miss a called number again.</p>
+                    <span class="card-num">04</span>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100" data-tilt>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    </div>
+                    <h3>Referral System</h3>
+                    <p>Invite friends, earn bonus coins on every successful referral. Build your crew — the more players in the room, the bigger the prize pool.</p>
+                    <span class="card-num">05</span>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200" data-tilt>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <h3>Game History</h3>
+                    <p>Every match you've played. Every claim. Every win. Stored forever. Review your past battles and study your performance.</p>
+                    <span class="card-num">06</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== HOW TO PLAY ===================== -->
+    <section class="rules" id="rules">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">// RULES.INITIALIZE</span>
+                <h2 class="section-title">Rules of the <span class="gradient-text">Arena</span></h2>
+                <p class="section-subtitle">Tambola is simple to learn. But mastering the strategy of when to claim, how to play multiple tickets, and dominating up to 1000 players? That's an art.</p>
+            </div>
+            <div class="rules-container">
+                <div class="rules-steps" data-aos="fade-right">
+                    <div class="step-card">
+                        <div class="step-num">01</div>
+                        <div class="step-info">
+                            <h4>Sign In &amp; Buy Tickets</h4>
+                            <p>Authenticate with Google in seconds. Get your digital ticket using virtual coins. Up to 4 tickets per game with bulk discounts (50→90→120→150 coins).</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">02</div>
+                        <div class="step-info">
+                            <h4>Join the Arena</h4>
+                            <p>Matchmaking auto-connects you to an active room. Minimum 2 players to ignite the game. The host can force-start anytime.</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">03</div>
+                        <div class="step-info">
+                            <h4>Mark Your Numbers</h4>
+                            <p>Numbers 1–90 are drawn randomly. Your ticket: 3 rows × 9 columns with 15 numbers. Tap instantly when your number is called. Speed matters.</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">04</div>
+                        <div class="step-info">
+                            <h4>Claim &amp; Conquer</h4>
+                            <p>Hit the claim button the moment you complete a winning pattern. Cloud verifies instantly. Coins drop into your wallet. One claim per pattern per game.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rules-box" data-aos="fade-left">
+                    <h3>// PRIZE_POOL.BREAKDOWN</h3>
+                    <div class="prize-split">
+                        <div class="prize-item">
+                            <span class="prize-name">EARLY FIVE</span>
+                            <span class="prize-val">~8%</span>
+                        </div>
+                        <div class="prize-item">
+                            <span class="prize-name">CORNERS</span>
+                            <span class="prize-val">~8%</span>
+                        </div>
+                        <div class="prize-item">
+                            <span class="prize-name">TOP ROW</span>
+                            <span class="prize-val">~17%</span>
+                        </div>
+                        <div class="prize-item">
+                            <span class="prize-name">MIDDLE ROW</span>
+                            <span class="prize-val">~17%</span>
+                        </div>
+                        <div class="prize-item">
+                            <span class="prize-name">BOTTOM ROW</span>
+                            <span class="prize-val">~17%</span>
+                        </div>
+                        <div class="prize-item text-highlight">
+                            <span class="prize-name">FULL HOUSE</span>
+                            <span class="prize-val">~33%</span>
+                        </div>
+                    </div>
+                    <p class="rules-note">* 90% of all virtual ticket entry coins collected from all players in the room go directly into the room's Prize Pool, split across winning categories.</p>
+                    
+                    <!-- Advanced Scratch Ticket -->
+                    <div class="scratch-ticket-box">
+                        <div class="marquee-border-mini"></div>
+                        <h4>// TICKET.LUCKY_DRAW (SCRATCH &amp; WIN)</h4>
+                        <p class="scratch-desc">Scratch the silver coating below to reveal a winning Tambola ticket pattern!</p>
+                        
+                        <div class="scratch-card-wrapper">
+                            <!-- Underlay: The actual winning ticket -->
+                            <div class="scratch-underlay">
+                                <div class="scratch-ticket">
+                                    <div class="ticket-row">
+                                        <div class="ticket-cell marked">07</div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">24</div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">42</div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">71</div>
+                                        <div class="ticket-cell empty"></div>
+                                    </div>
+                                    <div class="ticket-row">
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">16</div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">38</div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">59</div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">88</div>
+                                    </div>
+                                    <div class="ticket-row">
+                                        <div class="ticket-cell marked">09</div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">45</div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">63</div>
+                                        <div class="ticket-cell empty"></div>
+                                        <div class="ticket-cell marked">90</div>
+                                    </div>
+                                </div>
+                                <div class="scratch-win-badge" id="scratch-win-badge">
+                                    <span class="badge-accent">FULL HOUSE WINNER!</span>
+                                    <span class="badge-coins">+150 COINS</span>
+                                </div>
+                            </div>
+                            <!-- Overlay Canvas for scratching -->
+                            <canvas id="scratch-canvas" width="340" height="130"></canvas>
+                        </div>
+                        <button class="reset-scratch-btn" id="reset-scratch-btn">GET NEW SCRATCH TICKET</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== ARENA MODES ===================== -->
+    <section class="modes" id="modes">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">// SYSTEM.ARENA_CONFIGS</span>
+                <h2 class="section-title">Lobby &amp; Mode <span class="gradient-text">Configurations</span></h2>
+                <p class="section-subtitle">Choose your arena size and ruleset. Our server architecture scales smoothly from private duels to massive thousands-strong public showdowns.</p>
+            </div>
+            <div class="modes-grid">
+
+                <!-- Mode 1: Classic Multiplayer -->
+                <div class="mode-card" data-aos="fade-up" data-aos-delay="0" data-tilt style="--mode-color: var(--neon-magenta); --mode-glow-rgb: 255,0,204;">
+                    <div class="mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h3>Classic Multiplayer</h3>
+                    <p class="mode-desc">Standard fast-paced matches. Matchmaking pools you automatically with other active players in under 30 seconds. Start immediately.</p>
+                    <div class="mode-limit-box">
+                        <span class="mode-limit-label">Lobby Capacity</span>
+                        <div class="mode-limit-val">100 Max</div>
+                    </div>
+                </div>
+
+                <!-- Mode 2: Custom Rooms -->
+                <div class="mode-card" data-aos="fade-up" data-aos-delay="100" data-tilt style="--mode-color: var(--electric-cyan); --mode-glow-rgb: 0,229,255;">
+                    <div class="mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    </div>
+                    <h3>Custom Rooms</h3>
+                    <p class="mode-desc">Create your own room and play with select friends. Generate a secure Room Code, choose customized ticket entry settings, and force start when ready.</p>
+                    <div class="mode-limit-box">
+                        <span class="mode-limit-label">Room Capacity</span>
+                        <div class="mode-limit-val">500 Max</div>
+                    </div>
+                </div>
+
+                <!-- Mode 3: Mega Tournaments -->
+                <div class="mode-card" data-aos="fade-up" data-aos-delay="200" data-tilt style="--mode-color: var(--neon-red); --mode-glow-rgb: 194,75,255;">
+                    <div class="mode-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    </div>
+                    <h3>Mega Tournaments</h3>
+                    <p class="mode-desc">Scheduled premier battles offering massive, high-stakes virtual coin payouts. Face off against the ultimate player base to secure legendary standings.</p>
+                    <div class="mode-limit-box">
+                        <span class="mode-limit-label">Arena Capacity</span>
+                        <div class="mode-limit-val">1000 Max</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-card" data-aos="zoom-in">
+                <div class="contact-glow"></div>
+                <div class="contact-glow-2"></div>
+                <div class="contact-content">
+                    <div class="contact-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </div>
+                    <h2>Need <span class="gradient-text">Support?</span></h2>
+                    <p>Coins issue? Account problem? Game bug? Our team monitors the inbox closely. Reach out — we respond faster than a called number.</p>
+                    <a href="mailto:housie009@gmail.com" class="email-link" id="emailLink">housie009@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="https://pub-5b93872f88044ba6ad1eb307f956b1b2.r2.dev/profiles/icon.png" alt="Housie Ultimate Logo" class="footer-logo-img">
+                <span>HOUSIE ULTIMATE</span>
+            </div>
+            <p class="footer-copy">&copy; 2026 Housie Ultimate. For entertainment only. All virtual coins hold no real monetary value.</p>
+            <div class="footer-links">
+                <a href="#hero">HOME</a>
+                <a href="#features">FEATURES</a>
+                <a href="#modes">ARENA MODES</a>
+                <a href="#contact">CONTACT</a>
+                <a href="privacy.html" target="_blank">PRIVACY POLICY</a>
+                <a href="terms.html" target="_blank" id="footerTermsLink">T&amp;C</a>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script src="script.js?v=2.3"></script>
+</body>
+</html>

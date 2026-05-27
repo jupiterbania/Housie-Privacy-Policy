@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Terms and Conditions - Housie Ultimate">
+    <title>Terms & Conditions | Housie Ultimate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2.3">
+    <style>
+        .terms-page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .terms-card {
+            background: linear-gradient(135deg, rgba(5,0,10,0.98) 0%, rgba(140,0,255,0.05) 100%);
+            border: 1px solid rgba(140,0,255,0.3);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 900px;
+            box-shadow: 0 0 0 1px rgba(0,229,255,0.08), 0 30px 80px rgba(0,0,0,0.95), 0 0 80px rgba(140,0,255,0.15);
+            position: relative;
+            overflow: hidden;
+            padding: 40px;
+        }
+        .terms-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--electric-cyan), var(--neon-red), var(--ghost-purple), transparent);
+        }
+        .terms-header {
+            border-bottom: 1px solid rgba(140,0,255,0.15);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .terms-header h2 {
+            font-family: var(--font-horror);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--electric-cyan);
+            text-shadow: 0 0 20px rgba(0,229,255,0.4);
+            letter-spacing: 2px;
+            margin: 0;
+        }
+        .terms-footer {
+            border-top: 1px solid rgba(140,0,255,0.15);
+            padding-top: 28px;
+            margin-top: 36px;
+            display: flex;
+            justify-content: center;
+        }
+        .back-home-btn {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--deep-violet), var(--ghost-purple), var(--neon-red));
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(140,0,255,0.4);
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+        }
+        .back-home-btn:hover {
+            box-shadow: 0 0 40px rgba(194,75,255,0.6);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+        @media (max-width: 768px) {
+            .terms-page-container {
+                padding: 40px 16px;
+            }
+            .terms-card {
+                padding: 28px 18px;
+                border-radius: var(--radius-md);
+            }
+            .terms-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                padding-bottom: 16px;
+                margin-bottom: 24px;
+            }
+            .terms-header h2 {
+                font-size: 1.25rem;
+                letter-spacing: 1px;
+            }
+            .terms-header .back-home-btn {
+                align-self: stretch;
+            }
+            .back-home-btn {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="terms-page-container">
+        <div class="terms-card">
+            <div class="terms-header">
+                <h2>// TERMS_AND_CONDITIONS.TXT</h2>
+                <a href="index.html" class="back-home-btn" style="padding: 8px 18px; font-size: 0.75rem;">HOME</a>
+            </div>
+            
+            <div class="legal-text">
+                <p class="last-updated">LAST_UPDATED: 2026-05-25 | VERSION: 2.0</p>
+                <p>Welcome to <strong>Housie Ultimate</strong> (the "Application", "App", "we", "us", or "our"). These Terms and Conditions form a legally binding agreement between you ("user", "player", "you") and the operators of Housie Ultimate regarding your access to and use of this mobile application and associated web services.</p>
+                <p>By downloading, installing, or using this Application, you confirm that you have read, understood, and agree to be fully bound by all provisions of these Terms. If you do not agree, discontinue use immediately.</p>
+
+                <h4>1. ELIGIBILITY &amp; USER ACCOUNTS</h4>
+                <ul>
+                    <li><strong>Age Requirement:</strong> You must be at least 18 years of age (or the applicable minimum legal age in your jurisdiction) to use this Application. By using the App, you represent and warrant that you meet this requirement.</li>
+                    <li><strong>Authentication:</strong> Access requires a Google account. Authentication is handled via Google Sign-In. You are solely responsible for maintaining the confidentiality of your credentials. We bear no liability for unauthorized access.</li>
+                    <li><strong>Single Account Policy:</strong> Each individual may maintain only one account. Use of multiple accounts to exploit the referral system, rankings, or game outcomes constitutes a violation of these Terms and may result in permanent ban.</li>
+                </ul>
+
+                <h4>2. VIRTUAL CURRENCY (COINS) — CRITICAL POLICY</h4>
+                <p>The Application operates an in-game virtual economy using "Coins." Your use of this system is strictly subject to the following terms, which are fully aligned with Google Play Store Developer Program Policies:</p>
+                <ul>
+                    <li><strong>Virtual Items Only:</strong> "Coins" are digital in-game tokens used solely for purchasing game tickets and room entries. They are not real-world currency, have no monetary equivalent, and are not legal tender under any jurisdiction.</li>
+                    <li><strong>No Real-World Value:</strong> Coins cannot be sold, auctioned, traded, bartered, or exchanged for real-world money (INR, USD, EUR, or any other currency), goods, or services of any kind, under any circumstances.</li>
+                    <li><strong>No Cash Withdrawals or Winnings:</strong> This application is strictly a virtual entertainment game. Players <strong>CANNOT</strong> win, receive, withdraw, redeem, or cash out real money or any real-world prize from game participation, regardless of how many virtual coins they accumulate or win.</li>
+                    <li><strong>Non-Refundable:</strong> All in-app coin purchases are final, non-refundable, and non-transferable. Once coins are purchased, they are immediately credited to your in-game account and consumed upon game entry.</li>
+                    <li><strong>Account Balance:</strong> Your virtual coin balance is not a financial instrument. It carries no value upon account suspension, termination, or game discontinuation.</li>
+                </ul>
+
+                <h4>3. IN-APP PURCHASES &amp; BILLING</h4>
+                <ul>
+                    <li><strong>Payment Processing:</strong> We use Razorpay, a third-party payment gateway, to process in-app coin purchases. By making a purchase, you also agree to Razorpay's Terms of Service and Privacy Policy. We do not store or process payment card or bank account data on our servers.</li>
+                    <li><strong>Pricing:</strong> We reserve the right to modify coin pricing, bundle packages, and bulk discount offers at any time without prior notice.</li>
+                    <li><strong>Failed Transactions:</strong> If a transaction is processed but coins are not credited, contact our support at <a href="mailto:housie009@gmail.com">housie009@gmail.com</a> with your payment receipt. We will resolve genuine errors within a reasonable timeframe.</li>
+                    <li><strong>Chargebacks:</strong> Initiating a chargeback or payment reversal without first contacting us may result in immediate account suspension pending investigation.</li>
+                </ul>
+
+                <h4>4. GAMEPLAY RULES &amp; FAIR PLAY</h4>
+                <ul>
+                    <li><strong>Game of Probability:</strong> Housie Ultimate is purely a game of chance. Numbers from 1 to 90 are drawn using a cryptographically secure random number generator (CSPRNG) on our backend servers. No user or external party can influence the draw sequence.</li>
+                    <li><strong>Win Verification:</strong> All win claims (Early Five, Corners, Top Row, Middle Row, Bottom Row, Full House) are submitted to and validated by our cloud server. The server's decision is final and binding. Only one player may claim each category per room per game.</li>
+                    <li><strong>Disconnections:</strong> We are not liable for losses, missed numbers, or unclaimed wins resulting from the user's internet instability, device failures, or force majeure events. Disconnecting during a game may result in automatic forfeit.</li>
+                    <li><strong>Cheating &amp; Exploits:</strong> Any attempt to manipulate game outcomes through bots, scripts, reverse engineering, network traffic tampering, API exploitation, or coordinated collusion with other players is strictly prohibited.</li>
+                </ul>
+
+                <h4>5. PROHIBITED CONDUCT</h4>
+                <ul>
+                    <li>Using the App for real-money gambling, betting, or wagering activities.</li>
+                    <li>Defrauding, deceiving, or manipulating other players or the development team.</li>
+                    <li>Attempting to bypass, probe, or compromise any App security feature or server infrastructure.</li>
+                    <li>Uploading or distributing malware, viruses, or harmful code through any App interaction.</li>
+                    <li>Harassing, abusing, or threatening support staff, developers, or other players.</li>
+                    <li>Impersonating another user, team member, or company representative.</li>
+                </ul>
+
+                <h4>6. INTELLECTUAL PROPERTY</h4>
+                <p>All aspects of the Application — including but not limited to source code, UI/UX design, game logic algorithms, graphical assets, sound files, the Housie Ultimate brand, and associated trademarks — are the exclusive proprietary property of the operators and protected under applicable copyright, trademark, and intellectual property laws. You are granted a limited, personal, non-exclusive, non-transferable, revocable license to use the App for personal non-commercial entertainment purposes only.</p>
+
+                <h4>7. PRIVACY &amp; DATA COLLECTION</h4>
+                <p>By using the App, you consent to the collection of: your Google Display Name, Profile Picture URL, and Gmail address (for identity, matchmaking, and history). Gameplay events including ticket purchases, number claims, wins, and leaderboard positions are logged on secure servers. We do not sell, rent, or share your personal data with third parties except as required to process Razorpay payment authorizations. You may request data deletion by contacting <a href="mailto:housie009@gmail.com">housie009@gmail.com</a>.</p>
+
+                <h4>8. ACCOUNT SUSPENSION &amp; TERMINATION</h4>
+                <ul>
+                    <li>We reserve the sole and absolute right to suspend or permanently terminate any account for violation of these Terms, disruptive behavior, cheating, or any conduct that degrades the game experience for other users.</li>
+                    <li>Upon termination, all accumulated virtual coins, rankings, history, and entitlements are permanently forfeited with no right of recovery or compensation.</li>
+                </ul>
+
+                <h4>9. LIMITATION OF LIABILITY &amp; DISCLAIMER</h4>
+                <p>THE APPLICATION IS PROVIDED "AS IS" AND "AS AVAILABLE." TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE EXPRESSLY DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL WE BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING OUT OF YOUR USE OF OR INABILITY TO USE THE APPLICATION, INCLUDING BUT NOT LIMITED TO LOSS OF VIRTUAL COINS, GAME PROGRESS, OR ACCOUNT DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+
+                <h4>10. GOVERNING LAW</h4>
+                <p>These Terms are governed by and construed in accordance with the laws of India. Any dispute, controversy, or claim arising out of or in connection with these Terms or the App shall be subject to the exclusive jurisdiction of the competent courts located in India.</p>
+
+                <h4>11. MODIFICATIONS TO TERMS</h4>
+                <p>We reserve the right to update or modify these Terms at any time. Material changes will be communicated via the App or by updating the "Last Updated" date at the top of this document. Continued use of the Application after the effective date of any changes constitutes your acceptance of the revised Terms.</p>
+
+                <h4>12. CONTACT &amp; SUPPORT</h4>
+                <p>For any questions, concerns, disputes, or support requests regarding these Terms or the Application, please reach out to our team at:</p>
+                <p class="contact-email-large"><a href="mailto:housie009@gmail.com">housie009@gmail.com</a></p>
+            </div>
+            
+            <div class="terms-footer">
+                <a href="index.html" class="back-home-btn">RETURN TO MISSION CONTROL</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=2.3"></script>
+</body>
+</html>
